@@ -211,4 +211,10 @@ for (const k in rep) html = html.split(`{{${k}}}`).join(rep[k]);
 html = html.replace('</style>', posterCss + '</style>');
 if (/\{\{[A-Z_0-9]+\}\}/.test(html)) throw new Error('placeholder left: ' + html.match(/\{\{[A-Z_0-9]+\}\}/)[0]);
 fs.writeFileSync(path.join(dir, 'index.html'), html);
+// Saída de publicação (Cloudflare Workers, assets estáticos): só o que vai ao ar, nunca os fontes.
+const out = path.join(dir, 'dist');
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+fs.writeFileSync(path.join(out, 'index.html'), html);
+fs.copyFileSync(path.join(dir, 'cloudflare', '_headers'), path.join(out, '_headers'));
 console.log('index.html', (html.length / 1024).toFixed(1), 'KB');
