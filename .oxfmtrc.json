@@ -16,6 +16,7 @@
     "mcp.json",
     "_reference/**",
     "third_party/**",
+    "polis-site/**",
     ".codex-plugin/mcp.json"
   ]
 }
