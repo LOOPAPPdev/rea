@@ -43,3 +43,20 @@ CommonJS, porque o `package.json` da raiz do repositório usa `"type": "module"`
 axe-core (WCAG 2.1 AA + boas práticas) sem violações em 1440 e 390 px; nenhuma
 rolagem horizontal em 320, 390, 834, 1024 e 1440 px; um único `h1`; ordem de foco
 correta com foco visível; zero erros de console; cena 3D carregando sem CDN.
+
+## Publicar na Cloudflare
+
+`node build.js` também gera `dist/` (só `index.html` e `_headers`), que é o que vai
+ao ar como Worker de assets estáticos (`wrangler.toml`, sem código de servidor).
+
+- **Automático:** o workflow `.github/workflows/polis-site.yml` publica a prévia em
+  workers.dev a cada push na `main` que toque `polis-site/`. Precisa dos segredos
+  `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no repositório; sem eles, o job
+  só avisa e não falha.
+- **Produção:** em Actions → *Publish POLIS site* → *Run workflow*, escolha
+  `production`. Para um domínio próprio, descomente `routes` em `[env.production]`.
+- **Manual:** `npx wrangler deploy` (prévia) ou `npx wrangler deploy --env production`,
+  dentro de `polis-site/`.
+
+`cloudflare/_headers` define cabeçalhos de segurança e uma CSP compatível com a
+página (scripts inline, fontes do Google, three.js do cdnjs como reserva).
